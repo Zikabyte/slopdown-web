@@ -1,0 +1,257 @@
+---
+interface Props {
+  name:
+    | 'clawd'
+    | 'codex'
+    | 'hourglass'
+    | 'glass'
+    | 'bubble'
+    | 'ts'
+    | 'go'
+    | 'python'
+    | 'sorry'
+    | 'thanks'
+    | 'caps';
+  class?: string;
+  label?: string;
+}
+
+const { name, class: className = '', label } = Astro.props;
+
+type SpriteDef = {
+  rows: string[];
+  colors: Record<string, string>;
+  tall?: boolean;
+};
+
+// Direct transcriptions of the author's custom pixel drawings in
+// internal/card/sprites.go and internal/logos/logos.go (not vendor artwork).
+const SPRITES: Record<Props['name'], SpriteDef> = {
+  clawd: {
+    tall: true,
+    rows: [
+      '...cccccccccccc...',
+      '...cccccccccccc...',
+      '.cccceccccceccccc.',
+      '.cccccccccccccccc.',
+      '....cc..cc..cc....',
+      '....cc..cc..cc....',
+    ],
+    colors: { c: '#D97757', e: '#1B0F0A' },
+  },
+  codex: {
+    rows: [
+      '.##############.',
+      '#..............#',
+      '#..............#',
+      '#..#...........#',
+      '#...#..........#',
+      '#....#.........#',
+      '#...#..........#',
+      '#..#...#####...#',
+      '#..............#',
+      '#..............#',
+      '#..............#',
+      '.##############.',
+    ],
+    colors: { '#': '#6C82F5' },
+  },
+  hourglass: {
+    rows: [
+      '###########',
+      '.#.......#.',
+      '.#.......#.',
+      '..#.....#..',
+      '..#sssss#..',
+      '...#sss#...',
+      '....#s#....',
+      '.....s.....',
+      '....#.#....',
+      '...#.s.#...',
+      '..#..s..#..',
+      '..#.sss.#..',
+      '.#.sSSSs.#.',
+      '.#SSSSSSS#.',
+      '###########',
+    ],
+    colors: { '#': '#B8860B', s: '#F5A623', S: '#E8590C' },
+  },
+  glass: {
+    rows: [
+      '#wwwwwwwwwww#',
+      '#xxxxxxxxxxx#',
+      '#xxxxxxxxxxx#',
+      '.#WWWWWWWWW#.',
+      '.#WWWWWWWWW#.',
+      '.#WWWWWWWWW#.',
+      '..#WWWWWWW#..',
+      '..#WWWWWWW#..',
+      '..#WWWWWWW#..',
+      '...#WWWWW#...',
+      '....#####....',
+    ],
+    colors: { '#': '#7FB6E6', w: '#8FD6FF', x: '#3DB8FF', W: '#1E6FD9' },
+  },
+  bubble: {
+    rows: [
+      '.#############.',
+      '#.............#',
+      '#.............#',
+      '#..ww..ww..ww.#',
+      '#..ww..ww..ww.#',
+      '#.............#',
+      '#.............#',
+      '.#############.',
+      '..##...........',
+      '...##..........',
+      '....#..........',
+    ],
+    colors: { '#': '#FF2D95', w: '#FFFFFF' },
+  },
+  ts: {
+    rows: [
+      '.aaaaaaaaaaaa.',
+      'aaaaaaaaaaaaaa',
+      'aaaaaaaaaaaaaa',
+      'atttttaaatttaa',
+      'aaataaaataaata',
+      'aaataaaataaaaa',
+      'aaataaaaatttaa',
+      'aaataaaaaaaata',
+      'aaataaaataaata',
+      'aaataaaaatttaa',
+      'aaaaaaaaaaaaaa',
+      'aaaaaaaaaaaaaa',
+      'aaaaaaaaaaaaaa',
+      '.aaaaaaaaaaaa.',
+    ],
+    colors: { a: '#3178C6', t: '#FFFFFF' },
+  },
+  go: {
+    rows: [
+      '..............',
+      '..............',
+      '..............',
+      '....aaa..aaa..',
+      'aa.a....a...a.',
+      '...a....a...a.',
+      'aa.a.aa.a...a.',
+      '...a..a.a...a.',
+      'aa.a..a.a...a.',
+      '....aaa..aaa..',
+      '..............',
+      '..............',
+      '..............',
+      '..............',
+    ],
+    colors: { a: '#00ADD8' },
+  },
+  python: {
+    rows: [
+      '.bbbbbbb......',
+      'bbbbbbbbb.....',
+      'bbwbbbbbb.....',
+      'bbbbbbbbb.....',
+      'bbbb..........',
+      'bbbb..yyyyyyy.',
+      'bbbb.yyyyyyyyy',
+      'bbbb.yyyyyyyyy',
+      '.bbb.yyyyyyyyy',
+      '.....yyyyyyyyy',
+      '.....yyyyyyyyy',
+      '.....yyyyyywyy',
+      '.....yyyyyyyyy',
+      '......yyyyyyy.',
+    ],
+    colors: { b: '#3776AB', y: '#FFD43B', w: '#FFFFFF' },
+  },
+  sorry: {
+    rows: [
+      '..#####..',
+      '.#.....#.',
+      '#.......#',
+      '#.#...#.#',
+      '#.......#',
+      '#..###..#',
+      '#.#...#.#',
+      '.#.....#.',
+      '..#####..',
+    ],
+    colors: { '#': '#FFC857' },
+  },
+  thanks: {
+    rows: [
+      '.###.###.',
+      '#########',
+      '#########',
+      '#########',
+      '.#######.',
+      '..#####..',
+      '...###...',
+      '....#....',
+    ],
+    colors: { '#': '#FF4D6D' },
+  },
+  caps: {
+    rows: [
+      '..###..',
+      '.#...#.',
+      '#.....#',
+      '#.....#',
+      '#######',
+      '#.....#',
+      '#.....#',
+      '#.....#',
+    ],
+    colors: { '#': '#FF8A3D' },
+  },
+};
+
+const sprite = SPRITES[name];
+const cols = sprite.rows[0].length;
+const rows = sprite.rows.length;
+const pixelH = sprite.tall ? 2 : 1;
+const viewW = cols;
+const viewH = rows * pixelH;
+
+type PixelRect = { x: number; y: number; w: number; h: number; fill: string };
+const rects: PixelRect[] = [];
+
+sprite.rows.forEach((row, r) => {
+  let c = 0;
+  while (c < row.length) {
+    const ch = row[c];
+    const fill = sprite.colors[ch];
+    if (!fill) {
+      c += 1;
+      continue;
+    }
+    const start = c;
+    while (c + 1 < row.length && row[c + 1] === ch) {
+      c += 1;
+    }
+    rects.push({
+      x: start,
+      y: r * pixelH,
+      w: c - start + 1,
+      h: pixelH,
+      fill,
+    });
+    c += 1;
+  }
+});
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={`0 0 ${viewW} ${viewH}`}
+  class={className}
+  shape-rendering="crispEdges"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  {rects.map((px) => (
+    <rect x={px.x} y={px.y} width={px.w} height={px.h} fill={px.fill} />
+  ))}
+</svg>

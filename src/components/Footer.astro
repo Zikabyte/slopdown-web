@@ -1,0 +1,61 @@
+---
+import Devicon from './Devicon.astro';
+---
+
+<footer class="border-t border-[#14572A]/70 bg-[#000A03] py-12 text-[#B6FFC4] sm:py-16">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+      <div class="space-y-2 text-xs sm:text-sm">
+        <div class="text-[#56B66D]">
+          [<span class="font-bold text-[#00FF41]"> OK </span>] nothing left your machine
+        </div>
+        <div class="font-bold text-white">
+          <span class="text-[#00FF41]">$</span> slopdown
+          <span class="ml-1 cursor-blink" aria-hidden="true"></span>
+        </div>
+        <p class="max-w-md text-xs leading-relaxed text-[#56B66D]">
+          A parody, for fun. Not affiliated with any AI vendor. The mascot and language icons are custom pixel drawings.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-bold sm:text-sm">
+        <a
+          href="https://github.com/Zikabyte/slopdown"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-[#B6FFC4] transition hover:text-[#00FF41]"
+        >
+          <Devicon name="github" class="h-4 w-4" />
+          <span>GitHub ↗</span>
+        </a>
+        <a
+          href="https://github.com/Zikabyte/slopdown/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#B6FFC4] transition hover:text-[#00FF41]"
+        >
+          MIT License
+        </a>
+        <a
+          href="https://zikabyte.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#B6FFC4] transition hover:text-[#00FF41]"
+        >
+          zikabyte.dev ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[#14572A]/50 pt-6 text-xs text-[#56B66D] sm:flex-row">
+      <div>
+        Vibed by <a href="https://zikabyte.dev" target="_blank" rel="noopener noreferrer" class="font-bold text-[#00FF41] hover:underline">Zikabyte</a>
+      </div>
+      <div class="flex items-center gap-2" aria-hidden="true">
+        <span>• • • •</span>
+        <span class="text-[#00FF41]">●</span>
+        <span class="ml-2 text-[11px] text-[#56B66D]/80">end of recap</span>
+      </div>
+    </div>
+  </div>
+</footer>

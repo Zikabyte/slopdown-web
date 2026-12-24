@@ -14,6 +14,7 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
+    "devicon": "^2.18.0",
     "tailwindcss": "^4.3.5"
   }
 }

@@ -1,0 +1,344 @@
+---
+import Devicon from './Devicon.astro';
+
+const RELEASES_URL = 'https://github.com/Zikabyte/slopdown/releases';
+
+const USAGE_LINES = [
+  {
+    cmd: 'slopdown',
+    comment: '# your own year',
+  },
+  {
+    cmd: 'slopdown export',
+    comment: '# save the share card as PNG (Instagram Story, LinkedIn, X)',
+  },
+  {
+    cmd: 'slopdown doctor',
+    comment: '# check that your agent logs were found',
+  },
+];
+---
+
+<section
+  id="install"
+  class="border-t border-[#39D353]/25 bg-[#0D1117] py-16 text-[#E6EDF3] sm:py-24"
+>
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <p class="text-xs font-bold tracking-[0.14em] text-[#39D353] uppercase">
+        03 // INSTALL &amp; RUN
+      </p>
+      <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+        Install in a minute, run in your terminal.
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-[#8B949E] sm:text-base">
+        Pick your platform below, or grab a prebuilt binary from the{' '}
+        <a
+          href={RELEASES_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 font-bold text-[#39D353] underline decoration-[#39D353]/40 underline-offset-4 hover:decoration-[#39D353]"
+        >
+          <Devicon name="github" class="h-3.5 w-3.5" />
+          <span>GitHub releases page</span>
+        </a>.
+      </p>
+    </div>
+
+    <!-- Clean single-panel OS tabs with platform icons (works without JavaScript) -->
+    <div id="install-tabs" class="install-tabs mt-8">
+      <input type="radio" name="os-tab" id="os-windows" class="sr-only" checked />
+      <input type="radio" name="os-tab" id="os-macos" class="sr-only" />
+      <input type="radio" name="os-tab" id="os-linux" class="sr-only" />
+      <input type="radio" name="os-tab" id="os-go" class="sr-only" />
+
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Operating system">
+        <!-- Windows -->
+        <label for="os-windows" class="os-tab-label">
+          <Devicon name="windows" class="h-4 w-4" />
+          <span>Windows</span>
+        </label>
+
+        <!-- macOS -->
+        <label for="os-macos" class="os-tab-label">
+          <Devicon name="apple" class="h-4 w-4" />
+          <span>macOS</span>
+        </label>
+
+        <!-- Linux -->
+        <label for="os-linux" class="os-tab-label">
+          <Devicon name="linux" class="h-4 w-4" />
+          <span>Linux</span>
+        </label>
+
+        <!-- Go -->
+        <label for="os-go" class="os-tab-label">
+          <Devicon name="go" class="h-5 w-6" />
+          <span>Go</span>
+        </label>
+      </div>
+
+      <!-- WINDOWS (Scoop) -->
+      <div class="os-panel panel-windows mt-4">
+        <div class="rounded-xl border border-[#30363D] bg-[#161B22] p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#8B949E]">
+            <span class="inline-flex flex-wrap items-center gap-1.5">
+              <span>Via <a href="https://scoop.sh" target="_blank" rel="noopener noreferrer" class="text-[#E6EDF3] underline underline-offset-2">Scoop</a> · best colors in</span>
+              <a href="https://aka.ms/terminal" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#39D353] underline underline-offset-2">
+                <Devicon name="powershell" class="h-3.5 w-3.5" />
+                <span>Windows Terminal</span>
+              </a>
+            </span>
+            <span class="text-[#8B949E]/80">Winget coming soon</span>
+          </div>
+          <div class="code-shell mt-3">
+            <pre class="overflow-x-auto text-xs leading-relaxed text-[#E6EDF3] sm:text-sm"><code><span class="select-none text-[#39D353]">$ </span>scoop bucket add zikabyte https://github.com/Zikabyte/scoop-bucket
+<span class="select-none text-[#39D353]">$ </span>scoop install slopdown</code></pre>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy={`scoop bucket add zikabyte https://github.com/Zikabyte/scoop-bucket\nscoop install slopdown`}
+            >
+              copy
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MACOS (Homebrew) -->
+      <div class="os-panel panel-macos mt-4">
+        <div class="rounded-xl border border-[#30363D] bg-[#161B22] p-4 sm:p-5">
+          <div class="inline-flex items-center gap-1.5 text-xs text-[#8B949E]">
+            <span>Via</span>
+            <a href="https://brew.sh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#E6EDF3] underline underline-offset-2">
+              <Devicon name="homebrew" class="h-3.5 w-3.5 text-[#F5A623]" />
+              <span>Homebrew</span>
+            </a>
+          </div>
+          <div class="code-shell mt-3">
+            <pre class="overflow-x-auto text-xs leading-relaxed text-[#E6EDF3] sm:text-sm"><code><span class="select-none text-[#39D353]">$ </span>brew install zikabyte/tap/slopdown</code></pre>
+            <button type="button" class="copy-btn" data-copy="brew install zikabyte/tap/slopdown">
+              copy
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LINUX (Distro packages) -->
+      <div class="os-panel panel-linux mt-4">
+        <div class="rounded-xl border border-[#30363D] bg-[#161B22] p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#8B949E]">
+            <span>
+              Download your distro package (<code class="text-[#E6EDF3]">amd64</code> or <code class="text-[#E6EDF3]">arm64</code>) from{' '}
+              <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#39D353] underline underline-offset-2">
+                <Devicon name="github" class="h-3 w-3" />
+                <span>releases</span>
+              </a>:
+            </span>
+            <span class="inline-flex items-center gap-2 text-[#8B949E]" aria-hidden="true">
+              <Devicon name="debian" class="h-3.5 w-3.5" />
+              <Devicon name="ubuntu" class="h-3.5 w-3.5" />
+              <Devicon name="fedora" class="h-3.5 w-3.5" />
+              <Devicon name="archlinux" class="h-3.5 w-3.5" />
+            </span>
+          </div>
+          <div class="code-shell mt-3">
+            <pre class="overflow-x-auto text-xs leading-relaxed text-[#E6EDF3] sm:text-sm"><code>sudo dpkg -i slopdown_*_linux_amd64.deb                     <span class="text-[#8B949E]"># Debian, Ubuntu</span>
+sudo rpm -i slopdown_*_linux_amd64.rpm                      <span class="text-[#8B949E]"># Fedora, RHEL, openSUSE</span>
+sudo apk add --allow-untrusted slopdown_*_linux_amd64.apk   <span class="text-[#8B949E]"># Alpine</span>
+sudo pacman -U slopdown_*_linux_amd64.pkg.tar.zst           <span class="text-[#8B949E]"># Arch</span></code></pre>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy={`sudo dpkg -i slopdown_*_linux_amd64.deb\nsudo rpm -i slopdown_*_linux_amd64.rpm\nsudo apk add --allow-untrusted slopdown_*_linux_amd64.apk\nsudo pacman -U slopdown_*_linux_amd64.pkg.tar.zst`}
+            >
+              copy
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GO (go install) -->
+      <div class="os-panel panel-go mt-4">
+        <div class="rounded-xl border border-[#30363D] bg-[#161B22] p-4 sm:p-5">
+          <div class="text-xs text-[#8B949E]">
+            Any platform with Go 1.26 or newer
+          </div>
+          <div class="code-shell mt-3">
+            <pre class="overflow-x-auto text-xs leading-relaxed text-[#E6EDF3] sm:text-sm"><code><span class="select-none text-[#39D353]">$ </span>go install github.com/zikabyte/slopdown@latest</code></pre>
+            <button type="button" class="copy-btn" data-copy="go install github.com/zikabyte/slopdown@latest">
+              copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Usage block: the three commands from README -->
+    <div class="mt-8">
+      <div class="term-window">
+        <div class="term-titlebar">
+          <div class="term-dots" aria-hidden="true">
+            <span class="term-dot bg-[#FF5C6C]"></span>
+            <span class="term-dot bg-[#FFC857]"></span>
+            <span class="term-dot bg-[#00FF41]"></span>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs text-[#9A9A9A]">
+            <Devicon name="bash" class="h-3.5 w-3.5 text-[#39D353]" />
+            <span>run</span>
+          </span>
+          <span class="text-[11px] text-[#39D353]">3 commands</span>
+        </div>
+
+        <div class="divide-y divide-[#14572A]/40 bg-[#030A05] p-4 sm:p-5">
+          {USAGE_LINES.map((item) => (
+            <div class="flex flex-col justify-between gap-2 py-2.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs sm:text-sm">
+                <span class="font-bold text-white">
+                  <span class="select-none text-[#00FF41]">$ </span>{item.cmd}
+                </span>
+                <span class="text-[#56B66D]">{item.comment}</span>
+              </div>
+              <button
+                type="button"
+                class="copy-btn self-start sm:self-auto"
+                data-copy={item.cmd}
+              >
+                copy
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <p class="mt-3 text-xs leading-relaxed text-[#8B949E] sm:text-sm">
+        Reads Claude Code and Codex logs. Use <code class="rounded bg-white/10 px-1.5 py-0.5 text-[#E6EDF3]">--year</code>{' '}
+        and <code class="rounded bg-white/10 px-1.5 py-0.5 text-[#E6EDF3]">--agent claude|codex</code> to narrow it down,
+        and <code class="rounded bg-white/10 px-1.5 py-0.5 text-[#E6EDF3]">slopdown --help</code> lists the rest.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .os-tab-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    border: 1px solid #30363d;
+    background-color: #161b22;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #c9d1d9;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+
+  .os-tab-label:hover {
+    border-color: rgba(57, 211, 83, 0.55);
+    color: #ffffff;
+  }
+
+  .os-panel {
+    display: none;
+  }
+
+  #os-windows:checked ~ .panel-windows,
+  #os-macos:checked ~ .panel-macos,
+  #os-linux:checked ~ .panel-linux,
+  #os-go:checked ~ .panel-go {
+    display: block;
+  }
+
+  #os-windows:checked ~ div label[for="os-windows"],
+  #os-macos:checked ~ div label[for="os-macos"],
+  #os-linux:checked ~ div label[for="os-linux"],
+  #os-go:checked ~ div label[for="os-go"] {
+    border-color: #39d353;
+    background-color: rgba(57, 211, 83, 0.14);
+    color: #39d353;
+  }
+
+  #os-windows:focus-visible ~ div label[for="os-windows"],
+  #os-macos:focus-visible ~ div label[for="os-macos"],
+  #os-linux:focus-visible ~ div label[for="os-linux"],
+  #os-go:focus-visible ~ div label[for="os-go"] {
+    outline: 2px solid #00ff41;
+    outline-offset: 2px;
+  }
+
+  .code-shell {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+    max-width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid #21262d;
+    background-color: #0d1117;
+    padding: 0.85rem 1rem;
+  }
+
+  .code-shell pre {
+    margin: 0;
+    min-width: 0;
+    flex: 1 1 0%;
+  }
+
+  .copy-btn {
+    flex-shrink: 0;
+    border-radius: 0.375rem;
+    border: 1px solid rgba(57, 211, 83, 0.35);
+    background-color: rgba(57, 211, 83, 0.08);
+    padding: 0.3rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #39d353;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .copy-btn:hover {
+    border-color: #39d353;
+    background-color: rgba(57, 211, 83, 0.18);
+    color: #ffffff;
+  }
+</style>
+
+<script>
+  const ua = navigator.userAgent.toLowerCase();
+  let defaultTabId = 'os-windows';
+  if (ua.includes('mac os') || ua.includes('macintosh')) {
+    defaultTabId = 'os-macos';
+  } else if (ua.includes('linux') && !ua.includes('android')) {
+    defaultTabId = 'os-linux';
+  }
+  const defaultRadio = document.getElementById(defaultTabId) as HTMLInputElement | null;
+  if (defaultRadio) {
+    defaultRadio.checked = true;
+  }
+
+  const copyButtons = document.querySelectorAll<HTMLButtonElement>('.copy-btn');
+  copyButtons.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy ?? '';
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        const original = btn.textContent;
+        btn.textContent = '✓ copied';
+        window.setTimeout(() => {
+          btn.textContent = original ?? 'copy';
+        }, 1600);
+      } catch {
+        btn.textContent = 'select text';
+        window.setTimeout(() => {
+          btn.textContent = 'copy';
+        }, 1600);
+      }
+    });
+  });
+</script>

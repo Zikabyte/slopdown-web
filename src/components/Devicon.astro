@@ -1,0 +1,72 @@
+---
+import windowsIcon from 'devicon/icons/windows11/windows11-original.svg?raw';
+import appleIcon from 'devicon/icons/apple/apple-original.svg?raw';
+import linuxIcon from 'devicon/icons/linux/linux-plain.svg?raw';
+import goIcon from 'devicon/icons/go/go-original-wordmark.svg?raw';
+import githubIcon from 'devicon/icons/github/github-original.svg?raw';
+import homebrewIcon from 'devicon/icons/homebrew/homebrew-plain.svg?raw';
+import powershellIcon from 'devicon/icons/powershell/powershell-plain.svg?raw';
+import bashIcon from 'devicon/icons/bash/bash-plain.svg?raw';
+import debianIcon from 'devicon/icons/debian/debian-plain.svg?raw';
+import ubuntuIcon from 'devicon/icons/ubuntu/ubuntu-plain.svg?raw';
+import fedoraIcon from 'devicon/icons/fedora/fedora-plain.svg?raw';
+import archlinuxIcon from 'devicon/icons/archlinux/archlinux-plain.svg?raw';
+
+interface Props {
+  name:
+    | 'windows'
+    | 'apple'
+    | 'linux'
+    | 'go'
+    | 'github'
+    | 'homebrew'
+    | 'powershell'
+    | 'bash'
+    | 'debian'
+    | 'ubuntu'
+    | 'fedora'
+    | 'archlinux';
+  class?: string;
+}
+
+const ICONS: Record<Props['name'], string> = {
+  windows: windowsIcon,
+  apple: appleIcon,
+  linux: linuxIcon,
+  go: goIcon,
+  github: githubIcon,
+  homebrew: homebrewIcon,
+  powershell: powershellIcon,
+  bash: bashIcon,
+  debian: debianIcon,
+  ubuntu: ubuntuIcon,
+  fedora: fedoraIcon,
+  archlinux: archlinuxIcon,
+};
+
+const { name, class: className = 'h-4 w-4' } = Astro.props;
+---
+
+<span class={`devicon-inline ${className}`} aria-hidden="true" set:html={ICONS[name]} />
+
+<style>
+  .devicon-inline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+
+  .devicon-inline :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+    fill: currentColor;
+  }
+
+  .devicon-inline :global(svg path),
+  .devicon-inline :global(svg g) {
+    fill: currentColor;
+  }
+</style>

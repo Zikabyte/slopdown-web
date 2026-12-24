@@ -1,11 +1,61 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import HeroTerminal from '../components/HeroTerminal.astro';
+import WhatItDoes from '../components/WhatItDoes.astro';
+import PreviewSection from '../components/PreviewSection.astro';
+import InstallSection from '../components/InstallSection.astro';
+import Footer from '../components/Footer.astro';
+import Devicon from '../components/Devicon.astro';
 ---
 
 <Layout>
-	<Welcome />
+  <!-- Compact sticky terminal navigation -->
+  <header class="sticky top-0 z-40 border-b border-[#14572A]/70 bg-[#000A03]/90 backdrop-blur-md">
+    <nav
+      aria-label="Primary"
+      class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 text-xs sm:px-6 lg:px-8"
+    >
+      <a
+        href="#hero"
+        class="inline-flex items-center gap-1.5 font-extrabold tracking-tight text-white transition hover:text-[#00FF41]"
+      >
+        <span class="text-[#00FF41]">$</span>
+        <span>slopdown</span>
+      </a>
+
+      <div class="flex items-center gap-3 sm:gap-5">
+        <a href="#what" class="hidden text-[#B6FFC4]/80 transition hover:text-[#00FF41] sm:inline">
+          what
+        </a>
+        <a href="#preview" class="text-[#B6FFC4]/80 transition hover:text-[#00FF41]">
+          share card
+        </a>
+        <a
+          href="https://github.com/Zikabyte/slopdown"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="slopdown on GitHub"
+          class="inline-flex items-center gap-1.5 text-[#B6FFC4]/80 transition hover:text-[#00FF41]"
+        >
+          <Devicon name="github" class="h-4 w-4" />
+          <span class="hidden sm:inline">GitHub</span>
+        </a>
+        <a
+          href="#install"
+          class="rounded border border-[#00FF41]/70 bg-[#00FF41]/10 px-2.5 py-1 font-bold text-[#00FF41] transition hover:bg-[#00FF41] hover:text-[#000A03]"
+        >
+          install
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <HeroTerminal />
+    <WhatItDoes />
+    <PreviewSection />
+    <InstallSection />
+  </main>
+
+  <Footer />
 </Layout>

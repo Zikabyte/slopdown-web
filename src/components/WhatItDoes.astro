@@ -1,0 +1,116 @@
+---
+import PixelArt from './PixelArt.astro';
+---
+
+<section
+  id="what"
+  class="border-t border-[#F5A623]/20 bg-[#14110F] py-16 text-[#E8DCC8] sm:py-24"
+>
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <p class="text-xs font-bold tracking-[0.14em] text-[#F5A623] uppercase">
+        01 // WHAT IT DOES
+      </p>
+      <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+        One command on your machine, one full year of coding habits.
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-[#E8DCC8]/85 sm:text-base">
+        slopdown scans the local session logs that Claude Code and Codex already write to your disk.
+        It turns those logs into a colorful terminal slideshow and a ready-to-share PNG card.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <!-- Card 1: What it reads -->
+      <div
+        class="term-box flex flex-col justify-between"
+        style="--box-accent: #F5A623; --box-bg: #1B1612; --box-cutout: #14110F;"
+      >
+        <span class="term-box-label">Reads locally</span>
+
+        <div>
+          <h3 class="text-base font-bold text-white sm:text-lg">
+            Your local Claude Code &amp; Codex logs
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#E8DCC8]/80 sm:text-sm">
+            Point it at a year (or filter down to one agent) and it counts your sessions, active days,
+            file edits by language, and rough hours spent prompting.
+          </p>
+
+          <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="flex items-center gap-3 rounded-lg border border-[#F5A623]/20 bg-[#14110F]/90 px-3.5 py-3">
+              <PixelArt name="clawd" class="h-8 w-10 shrink-0" />
+              <div class="min-w-0 text-xs">
+                <div class="font-bold text-white">Claude Code</div>
+                <div class="text-[#A8977C]">local JSONL logs</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 rounded-lg border border-[#F5A623]/20 bg-[#14110F]/90 px-3.5 py-3">
+              <PixelArt name="codex" class="h-8 w-10 shrink-0" />
+              <div class="min-w-0 text-xs">
+                <div class="font-bold text-white">Codex</div>
+                <div class="text-[#A8977C]">local session logs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-[#F5A623]/15 pt-4 text-xs text-[#A8977C]">
+          <span>Detects edited languages:</span>
+          <span class="inline-flex items-center gap-1.5 text-[#E8DCC8]">
+            <PixelArt name="ts" class="h-5 w-5" /> TypeScript
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-[#E8DCC8]">
+            <PixelArt name="go" class="h-5 w-5" /> Go
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-[#E8DCC8]">
+            <PixelArt name="python" class="h-5 w-5" /> Python
+          </span>
+          <span class="text-[#A8977C]">+ 30 more</span>
+        </div>
+      </div>
+
+      <!-- Card 2: What it produces -->
+      <div
+        class="term-box flex flex-col justify-between"
+        style="--box-accent: #E8590C; --box-bg: #1B1612; --box-cutout: #14110F;"
+      >
+        <span class="term-box-label">Produces two things</span>
+
+        <div>
+          <h3 class="text-base font-bold text-white sm:text-lg">
+            A terminal slideshow and a share card
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#E8DCC8]/80 sm:text-sm">
+            Step through animated slides with your arrow keys, each with its own palette, pixel art,
+            and mild jokes about your coding habits. At the end, press one key to export a PNG card.
+          </p>
+
+          <ul class="mt-5 space-y-2.5 text-xs sm:text-sm">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 font-bold text-[#F5A623]">▸</span>
+              <span>
+                <strong class="text-white">Interactive TUI:</strong> hours (~250 h), yearly heatmap,
+                top languages, rough water estimate (~6.6 L), and a surprise Slop Index verdict.
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 font-bold text-[#F5A623]">▸</span>
+              <span>
+                <strong class="text-white">3 card sizes:</strong> Instagram Story (1080×1920),
+                LinkedIn (1200×627), and X (1600×900).
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-6 flex items-center gap-3 rounded-lg border border-[#F5A623]/20 bg-[#14110F]/85 px-3.5 py-3 text-xs text-[#A8977C]">
+          <PixelArt name="hourglass" class="h-7 w-5 shrink-0" />
+          <p>
+            A parody, for fun. Every estimate (including the ~water figure and hours) is rough math.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

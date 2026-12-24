@@ -1,0 +1,176 @@
+---
+import logoSvg from '../assets/logo.svg';
+import demoGif from '../assets/demo.gif';
+import Devicon from './Devicon.astro';
+---
+
+<section
+  id="hero"
+  class="relative overflow-hidden bg-[#000A03] pt-10 pb-16 text-[#B6FFC4] sm:pt-14 sm:pb-24"
+>
+  <!-- Subtle Matrix rain background canvas (JS-enhanced, disabled for reduced motion) -->
+  <canvas
+    id="matrix-rain-canvas"
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 h-full w-full opacity-20"
+  ></canvas>
+
+  <!-- Soft ambient green radial glow -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute top-0 left-1/2 h-[34rem] w-[48rem] -translate-x-1/2 rounded-full opacity-20 blur-3xl"
+    style="background: radial-gradient(circle, #00FF41 0%, transparent 70%);"
+  ></div>
+
+  <div class="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <!-- Hero headline block -->
+    <div class="mx-auto max-w-3xl text-center">
+      <div class="mb-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#14572A] bg-[#06180B]/90 px-3.5 py-1.5 text-xs text-[#7CFF9C]">
+        <span class="font-bold text-[#00FF41]">$</span>
+        <span class="text-white">slopdown</span>
+        <span class="cursor-blink" aria-hidden="true"></span>
+        <span class="ml-1 inline-flex items-center gap-1.5 border-l border-[#14572A] pl-2.5 text-[#56B66D]">
+          <Devicon name="go" class="h-4 w-5 text-[#7CFF9C]" />
+          <span>CLI · MIT · Offline</span>
+        </span>
+      </div>
+
+      <h1 class="mx-auto flex justify-center">
+        <img
+          src={logoSvg.src}
+          width={logoSvg.width}
+          height={logoSvg.height}
+          alt="slopdown"
+          decoding="async"
+          class="h-auto w-full max-w-[440px] sm:max-w-[520px]"
+        />
+      </h1>
+
+      <p class="mt-5 text-lg font-bold tracking-tight text-[#00FF41] sm:text-2xl">
+        Your vibe coding year, unwrapped.
+      </p>
+
+      <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#B6FFC4]/90 sm:text-base">
+        A Wrapped-style terminal slideshow and share card built from your local Claude Code and Codex logs.
+        Built for fun, rough on the math, and completely offline.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+        <a
+          href="#install"
+          class="inline-flex items-center gap-2 rounded-lg border border-[#00FF41] bg-[#00FF41] px-5 py-3 text-sm font-bold text-[#000A03] shadow-[0_0_24px_rgba(0,255,65,0.25)] transition hover:border-[#5CED7E] hover:bg-[#5CED7E]"
+        >
+          <span>$ install slopdown</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a
+          href="#preview"
+          class="inline-flex items-center gap-2 rounded-lg border border-[#14572A] bg-[#06180B]/90 px-5 py-3 text-sm font-bold text-[#B6FFC4] transition hover:border-[#00FF41] hover:text-white"
+        >
+          <span>See share card</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href="https://github.com/Zikabyte/slopdown"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg border border-transparent px-4 py-3 text-sm font-bold text-[#56B66D] transition hover:border-[#14572A] hover:text-[#B6FFC4]"
+        >
+          <Devicon name="github" class="h-4 w-4" />
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- CLI Terminal GIF Recording -->
+    <div class="mx-auto mt-10 max-w-4xl sm:mt-12">
+      <div class="term-window">
+        <div class="term-titlebar">
+          <div class="term-dots" aria-hidden="true">
+            <span class="term-dot bg-[#FF5C6C]"></span>
+            <span class="term-dot bg-[#FFC857]"></span>
+            <span class="term-dot bg-[#00FF41]"></span>
+          </div>
+          <span class="truncate px-2 text-xs text-[#9A9A9A]">slopdown - ~/2026</span>
+          <span class="hidden text-[11px] text-[#56B66D] sm:inline">sample data</span>
+        </div>
+
+        <div class="bg-[#030A05]">
+          <img
+            src={demoGif.src}
+            width={demoGif.width}
+            height={demoGif.height}
+            alt="Animated terminal recording of slopdown stepping through its sample slideshow"
+            decoding="async"
+            class="block h-auto w-full"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('matrix-rain-canvas') as HTMLCanvasElement | null;
+
+  if (canvas && !prefersReducedMotion) {
+    const ctx = canvas.getContext('2d');
+    const glyphs = '01ABCDEF23456789:<>=+*#$%&@';
+    const fontSize = 14;
+    let drops: number[] = [];
+    let animFrame = 0;
+    let lastDraw = 0;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      const cols = Math.floor(canvas.width / fontSize);
+      drops = Array.from({ length: cols }, (_, i) => ((i * 19) % 30) * -1);
+    };
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const draw = (now: number) => {
+      animFrame = requestAnimationFrame(draw);
+      if (now - lastDraw < 75 || !ctx) return;
+      lastDraw = now;
+
+      ctx.fillStyle = 'rgba(0, 10, 3, 0.16)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = `${fontSize}px "JetBrains Mono", monospace`;
+
+      for (let i = 0; i < drops.length; i++) {
+        const x = i * fontSize;
+        const centerDist = Math.abs(x - canvas.width / 2) / (canvas.width / 2);
+        if (centerDist < 0.42 && i % 3 !== 0) continue;
+
+        const ch = glyphs[(Math.floor(drops[i]) + i * 7) % glyphs.length];
+        const y = drops[i] * fontSize;
+        ctx.fillStyle = drops[i] % 7 === 0 ? '#E6FFEA' : '#00FF41';
+        ctx.fillText(ch, x, y);
+
+        if (y > canvas.height && Math.random() > 0.96) {
+          drops[i] = 0;
+        }
+        drops[i] += 0.65;
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          if (!animFrame) animFrame = requestAnimationFrame(draw);
+        } else if (animFrame) {
+          cancelAnimationFrame(animFrame);
+          animFrame = 0;
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(canvas);
+  }
+</script>
