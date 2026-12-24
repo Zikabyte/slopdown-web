@@ -1,17 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" shape-rendering="crispEdges">
-  <rect x="2" y="2" width="60" height="60" rx="10" fill="#000A03" stroke="#14572A" stroke-width="3" shape-rendering="geometricPrecision"/>
-  <g fill="#0B5A22">
-    <rect x="20" y="16" width="32" height="8"/>
-    <rect x="12" y="24" width="8" height="8"/>
-    <rect x="20" y="32" width="24" height="8"/>
-    <rect x="44" y="40" width="8" height="8"/>
-    <rect x="12" y="48" width="32" height="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <clipPath id="win-clip">
+      <rect x="2" y="2" width="60" height="60" rx="12" />
+    </clipPath>
+    <radialGradient id="crt-glow" cx="50%" cy="54%" r="52%">
+      <stop offset="0%" stop-color="#00FF41" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#00FF41" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect y="3" width="4" height="1" fill="#000000" fill-opacity="0.16" />
+    </pattern>
+  </defs>
+
+  <!-- Terminal chassis -->
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#030A05" />
+
+  <g clip-path="url(#win-clip)">
+    <!-- Soft green ambient CRT glow -->
+    <rect x="2" y="14" width="60" height="48" fill="url(#crt-glow)" />
+
+    <!-- Terminal title bar -->
+    <rect x="2" y="2" width="60" height="12" fill="#06180B" />
+    <line x1="2" y1="14" x2="62" y2="14" stroke="#14572A" stroke-width="1.5" />
+
+    <!-- Window traffic lights -->
+    <circle cx="11" cy="8" r="2.2" fill="#FF5C6C" />
+    <circle cx="18" cy="8" r="2.2" fill="#FFC857" />
+    <circle cx="25" cy="8" r="2.2" fill="#00FF41" />
+
+    <!-- Subtle ~/ prompt dash on right of title bar -->
+    <rect x="44" y="7" width="10" height="2" rx="1" fill="#1C6B35" />
+
+    <!-- Exact 5x5 blockfont 'S' drop shadow (+3px, +3px), centered -->
+    <g fill="#0B5A22" shape-rendering="crispEdges">
+      <rect x="25" y="22" width="24" height="6" />
+      <rect x="19" y="28" width="6" height="6" />
+      <rect x="25" y="34" width="18" height="6" />
+      <rect x="43" y="40" width="6" height="6" />
+      <rect x="19" y="46" width="24" height="6" />
+    </g>
+
+    <!-- Exact 5x5 blockfont 'S' with vertical Matrix-green gradient -->
+    <g shape-rendering="crispEdges">
+      <rect x="22" y="19" width="24" height="6" fill="#B6FFC4" />
+      <rect x="16" y="25" width="6" height="6" fill="#7BFF9A" />
+      <rect x="22" y="31" width="18" height="6" fill="#3EDC63" />
+      <rect x="40" y="37" width="6" height="6" fill="#1FCA47" />
+      <rect x="16" y="43" width="24" height="6" fill="#00C62E" />
+    </g>
+
+    <!-- 5-stop Slop Index pixel gauge bar -->
+    <g shape-rendering="crispEdges">
+      <rect x="11" y="54" width="7" height="4" fill="#3DDC84" />
+      <rect x="20" y="54" width="7" height="4" fill="#FFD23F" />
+      <rect x="29" y="54" width="6" height="4" fill="#FF8A3D" />
+      <rect x="37" y="54" width="7" height="4" fill="#FF3B3B" />
+      <rect x="46" y="54" width="7" height="4" fill="#FF2E88" />
+    </g>
+
+    <!-- Subtle CRT scanlines -->
+    <rect x="2" y="14" width="60" height="48" fill="url(#scanlines)" />
   </g>
-  <g>
-    <rect x="16" y="12" width="32" height="8" fill="#7BFF9A"/>
-    <rect x="8" y="20" width="8" height="8" fill="#5CED7E"/>
-    <rect x="16" y="28" width="24" height="8" fill="#3EDC63"/>
-    <rect x="40" y="36" width="8" height="8" fill="#1FCA47"/>
-    <rect x="8" y="44" width="32" height="8" fill="#00B82B"/>
-  </g>
+
+  <!-- Crisp terminal frame border -->
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#1E7B3B" stroke-width="2" />
 </svg>
