@@ -1,46 +1,31 @@
-# Astro Starter Kit: Basics
+# slopdown-web
+
+Static landing page for **[slopdown](https://github.com/Zikabyte/slopdown)**, the Wrapped-style terminal slideshow and share card for local AI coding agent logs.
+
+- **Live site:** [slopdown.zikabyte.dev](https://slopdown.zikabyte.dev)
+- **CLI repo:** [github.com/Zikabyte/slopdown](https://github.com/Zikabyte/slopdown)
+
+## Stack
+
+- [Astro](https://astro.build) (static output) + [Tailwind CSS](https://tailwindcss.com)
+- Self-hosted JetBrains Mono (SIL OFL) and bundled [Devicon](https://devicon.dev) SVGs
+- No analytics, trackers, cookies, or third-party runtime requests
+
+Visual tokens mirrored from the CLI source live in [docs/design-tokens.md](docs/design-tokens.md).
+
+## Development
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev       # start local dev server
+npm run build     # build static site to dist/
+npm run preview   # preview dist/ locally
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Deployment
 
-## 🚀 Project Structure
+Pushes to `main` build and deploy automatically to GitHub Pages via [.github/workflows/deploy.yml](.github/workflows/deploy.yml), using `public/CNAME` for `slopdown.zikabyte.dev`.
 
-Inside of your Astro project, you'll see the following folders and files:
+## License
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+MIT © Zikabyte
